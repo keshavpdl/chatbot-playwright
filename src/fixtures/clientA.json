@@ -1,0 +1,15 @@
+{
+  "fallback": {
+    "enabled": true,
+    "messages": [
+      "Sorry, I didn't understand that.",
+      "Can you please rephrase?",
+      "I'm not sure I understood your request."
+    ]
+  },
+  "validMessages": [
+    "Hello",
+    "Hi",
+    "Good morning"
+  ]
+}

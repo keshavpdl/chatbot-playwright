@@ -1,0 +1,30 @@
+import { Page, Locator } from '@playwright/test';
+import { LocatorDefinition } from '../types/locator.types';
+
+export function resolveLocator(
+  page: Page,
+  def: LocatorDefinition
+): Locator {
+  switch (def.strategy) {
+    case 'role':
+      return page.getByRole(def.value as any, def.options);
+
+    case 'testId':
+      return page.getByTestId(def.value);
+
+    case 'text':
+      return page.getByText(def.value, def.options);
+
+    case 'id':
+      return page.locator(`#${def.value}`);
+
+    case 'class':
+      return page.locator(`.${def.value}`);
+
+    case 'css':
+      return page.locator(def.value);
+
+    default:
+      throw new Error(`Unsupported locator strategy: ${def.strategy}`);
+  }
+}

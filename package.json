@@ -1,0 +1,24 @@
+{
+  "name": "chatbot-automation",
+  "private": true,
+  "scripts": {
+    "clean": "rimraf reports screenshots videos logs",
+    "test:smoke": "cross-env cucumber-js --tags @smoke",
+    "test:reg": "cross-env cucumber-js --tags @regression",
+    "test:headed": "cross-env HEADLESS=false cucumber-js --tags @smoke",
+    "test:ci": "cross-env HEADLESS=true cucumber-js --tags @regression",
+    "test:multi-client": "cross-env ts-node scripts/run-multi-client.ts"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "10.3.1",
+    "@playwright/test": "1.42.1",
+    "@types/node": "20.11.19",
+    "cross-env": "^10.1.0",
+    "dotenv": "16.4.5",
+    "multiple-cucumber-html-reporter": "^3.9.3",
+    "rimraf": "5.0.5",
+    "ts-node": "10.9.2",
+    "typescript": "5.3.3",
+    "winston": "3.11.0"
+  }
+}
