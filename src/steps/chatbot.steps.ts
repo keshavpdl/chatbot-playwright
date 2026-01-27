@@ -9,13 +9,36 @@ import { validateFallbackResponse } from '../commons/fallback.assertion';
 
 let chatbot: ChatbotPage;
 
-Given('user opens chatbot', async () => {
+Given('user navigates to the chatbot application', async () => {
   // Instantiate after page is ready
+
   chatbot = new ChatbotPage(page);
 
-  logger.info('Opening chatbot');
+  logger.info('Navigating to chatbot application');
   await chatbot.navigate();
+});
+
+Given('user opens the chatbot', async () => {
+  logger.info('Opening chatbot widget');
   await chatbot.openChatbot();
+});
+
+When('user allows location access', async () => {
+  if (!chatbot) throw new Error('ChatbotPage not initialized');
+  logger.info('Allowing location access');
+  await chatbot.allowLocationAccess();
+});
+
+When('user denies location access', async () => {
+  if (!chatbot) throw new Error('ChatbotPage not initialized');
+  logger.info('Denying location access');
+  await chatbot.denyLocationAccess();
+});
+
+When('user blocks location access', async () => {
+  if (!chatbot) throw new Error('ChatbotPage not initialized');
+  logger.info('Blocking location access');
+  await chatbot.blockLocationAccess();
 });
 
 When('user sends message {string}', async (msg: string) => {

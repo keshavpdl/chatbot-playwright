@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 import { ENV } from '../../configs/env/env.helper';
 
 export class BasePage {
-  protected page: Page;
+  protected readonly page: Page;
 
   constructor(page: Page) {
     if (!page) {
@@ -11,7 +11,13 @@ export class BasePage {
     this.page = page;
   }
 
-  async navigate() {
-    await this.page.goto(ENV.baseUrl);
+  async navigate(): Promise<void> {
+    if (!ENV.baseUrl) {
+      throw new Error('ENV.baseUrl is not defined');
+    }
+
+    await this.page.goto(ENV.baseUrl, {
+      waitUntil: 'domcontentloaded'
+    });
   }
 }

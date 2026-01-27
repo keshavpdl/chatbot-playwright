@@ -15,6 +15,6 @@ module.exports = {
     ],
     paths: ["src/features/**/*.feature"],
     parallel: 1,
-    timeout: 30000
+    timeout: 90000
   }
 };

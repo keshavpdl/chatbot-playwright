@@ -5,16 +5,35 @@ import { resolveLocator } from '../commons/locator.resolver';
 
 export class ChatbotPage extends BasePage {
 
-  async openChatbot() {
+  constructor(page: Page) {
+    super(page);
+  }
+
+  async openChatbot(): Promise<void> {
     await resolveLocator(this.page, chatbotLocators.chatbotIcon).click();
   }
 
-  async sendMessage(msg: string) {
-    await resolveLocator(this.page, chatbotLocators.messageInput).fill(msg);
+  async allowLocationAccess(): Promise<void> {
+    await resolveLocator(this.page, chatbotLocators.locationAccess).click();
+  }
+
+  async denyLocationAccess(): Promise<void> {
+    await resolveLocator(this.page, chatbotLocators.neverAllow).click();
+  }
+
+  async blockLocationAccess(): Promise<void> {
+    await resolveLocator(this.page, chatbotLocators.blockLocationAccess).click();
+  }
+
+  async sendMessage(msg: string): Promise<void> {
+    const input = resolveLocator(this.page, chatbotLocators.messageInput);
+    await input.fill(msg);
     await resolveLocator(this.page, chatbotLocators.sendButton).click();
   }
 
   async getResponse(): Promise<string> {
-    return resolveLocator(this.page, chatbotLocators.botResponse).innerText();
+    const response = resolveLocator(this.page, chatbotLocators.botResponse);
+    await response.waitFor({ state: 'visible' });
+    return response.innerText();
   }
 }

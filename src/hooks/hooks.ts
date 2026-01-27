@@ -14,79 +14,93 @@ let browser: Browser;
 let context: BrowserContext;
 export let page: Page;
 
+// Flags
+const KEEP_BROWSER_OPEN = process.env.KEEP_BROWSER_OPEN === 'true';
+
 // Artifact folders
 const SCREENSHOT_DIR = path.join(process.cwd(), 'screenshots');
 const VIDEO_DIR = path.join(process.cwd(), 'videos');
 const LOG_DIR = path.join(process.cwd(), 'logs');
 
-// Helper to clean folder
+// -------------------- Helpers --------------------
+
 async function clearFolder(dir: string) {
   try {
     await fs.rm(dir, { recursive: true, force: true });
-  } catch (e) {
-    console.warn(`Could not delete folder ${dir}: ${(e as Error).message}`);
-  }
+  } catch (_) {}
   await fs.mkdir(dir, { recursive: true });
 }
 
-// Helper to convert WebM to MP4
 async function convertWebmToMp4(webmPath: string, mp4Path: string) {
   try {
-    await execAsync(`ffmpeg -y -i "${webmPath}" -c:v libx264 -preset fast -pix_fmt yuv420p "${mp4Path}"`);
-    await fs.unlink(webmPath); // delete original webm
-    logger.info(`Video converted to MP4: ${mp4Path}`);
+    await execAsync(
+      `ffmpeg -y -i "${webmPath}" -c:v libx264 -preset fast -pix_fmt yuv420p "${mp4Path}"`
+    );
+    await fs.unlink(webmPath);
+    logger.info(`🎥 Video converted: ${mp4Path}`);
   } catch (err) {
     logger.error(`Video conversion failed: ${(err as Error).message}`);
   }
 }
 
-// Before all scenarios
+// -------------------- Hooks --------------------
+
 BeforeAll(async () => {
   await Promise.all([
     clearFolder(SCREENSHOT_DIR),
     clearFolder(VIDEO_DIR),
-    clearFolder(LOG_DIR)
+    clearFolder(LOG_DIR),
   ]);
-  logger.info('Artifact folders cleared before test run');
+  logger.info('🧹 Artifacts cleaned before test run');
 });
 
-// Launch browser before each scenario
 Before({ timeout: 30000 }, async () => {
-  browser = await chromium.launch({ headless: ENV.headless });
-  context = await browser.newContext({
-    recordVideo: { dir: VIDEO_DIR, size: { width: 1024, height: 768 } }
+  browser = await chromium.launch({
+    headless: ENV.headless,
   });
+
+  context = await browser.newContext({
+    recordVideo: { dir: VIDEO_DIR, size: { width: 1280, height: 720 } },
+  });
+
   page = await context.newPage();
 });
 
-// After each scenario
 After({ timeout: 30000 }, async function (scenario) {
   try {
     const timestamp = Date.now();
 
-    // Screenshot for failed scenarios
     if (scenario.result?.status === 'FAILED') {
-      const screenshotPath = path.join(SCREENSHOT_DIR, `screenshot-${timestamp}.png`);
-      await page.screenshot({ path: screenshotPath });
-      logger.error(`Screenshot saved: ${screenshotPath}`);
+      const screenshotPath = path.join(
+        SCREENSHOT_DIR,
+        `screenshot-${timestamp}.png`
+      );
+      await page.screenshot({ path: screenshotPath, fullPage: true });
+      logger.error(`📸 Screenshot saved: ${screenshotPath}`);
     }
 
-    // Close browser
+    // Always close page & context (required for video finalization)
     if (page && !page.isClosed()) await page.close();
     if (context) await context.close();
-    if (browser) await browser.close();
 
-    // Convert recorded videos to MP4
-    const videoFiles = await fs.readdir(VIDEO_DIR);
-    for (const file of videoFiles.filter(f => f.endsWith('.webm'))) {
-      const webmPath = path.join(VIDEO_DIR, file);
-      const mp4Path = path.join(VIDEO_DIR, file.replace('.webm', '.mp4'));
-      await convertWebmToMp4(webmPath, mp4Path);
+    // Convert videos
+    const files = await fs.readdir(VIDEO_DIR);
+    for (const file of files.filter(f => f.endsWith('.webm'))) {
+      const webm = path.join(VIDEO_DIR, file);
+      const mp4 = path.join(VIDEO_DIR, file.replace('.webm', '.mp4'));
+      await convertWebmToMp4(webm, mp4);
+    }
+
+    // Close browser ONLY if not debugging
+    if (!KEEP_BROWSER_OPEN && browser) {
+      await browser.close();
+    } else {
+      logger.warn('Browser kept open for debugging');
     }
 
   } catch (err) {
-    logger.error(`Error in After hook: ${(err as Error).message}`);
-    if (browser) await browser.close();
+    logger.error(`After hook error: ${(err as Error).message}`);
+    if (browser && !KEEP_BROWSER_OPEN) await browser.close();
   }
 });
 
@@ -95,46 +109,30 @@ AfterAll(async () => {
     const jsonReportPath = path.join(process.cwd(), 'reports/report.json');
     const htmlReportDir = path.join(process.cwd(), 'reports/html');
 
-    // Check if JSON report exists
-    try {
-      await fs.access(jsonReportPath);
-    } catch {
-      logger.warn('No JSON report found, skipping HTML report generation.');
-      return;
-    }
+    await fs.access(jsonReportPath);
 
     generate({
       jsonDir: path.dirname(jsonReportPath),
       reportPath: htmlReportDir,
       metadata: {
-        browser: {
-          name: 'chromium',
-          version: 'latest',
-        },
-        device: 'Local test machine',
-        platform: {
-          name: process.platform,
-          version: process.version,
-        },
+        browser: { name: 'chromium', version: 'latest' },
+        device: 'Local / CI',
+        platform: { name: process.platform, version: process.version },
       },
       customData: {
-        title: 'Run Info',
+        title: 'Execution Info',
         data: [
           { label: 'Project', value: 'Palm Mind Chatbot' },
-          { label: 'Release', value: '1.0.0' },
-          { label: 'Execution Start Time', value: new Date().toLocaleString() },
+          { label: 'Environment', value: ENV.headless ? 'CI' : 'Local' },
+          { label: 'Executed At', value: new Date().toLocaleString() },
         ],
       },
     });
 
-    logger.info(`HTML report generated at ${htmlReportDir}`);
-    
-    // Delete JSON report after successful HTML generation
+    logger.info(`HTML report generated → ${htmlReportDir}`);
     await fs.unlink(jsonReportPath);
-    logger.info('report.json deleted after HTML report generation');
-  } catch (err) {
-    logger.error(`Failed to generate HTML report: ${(err as Error).message}`);
+
+  } catch {
+    logger.warn('No JSON report found, skipping HTML generation');
   }
 });
-
-
