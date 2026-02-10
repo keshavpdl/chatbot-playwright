@@ -15,6 +15,15 @@ export function resolveLocator(
     case 'text':
       return page.getByText(def.value, def.options);
 
+    case 'name':
+      return page.locator(`[name="${def.value}"]`);
+
+    case 'placeholder':
+      return page.getByPlaceholder(def.value, def.options);
+
+    case 'label':
+      return page.getByLabel(def.value, def.options);
+
     case 'id':
       return page.locator(`#${def.value}`);
 
@@ -22,6 +31,9 @@ export function resolveLocator(
       return page.locator(`.${def.value}`);
 
     case 'css':
+      return page.locator(def.value);
+
+    case 'htmlElement':
       return page.locator(def.value);
 
     default:

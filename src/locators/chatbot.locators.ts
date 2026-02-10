@@ -1,39 +1,26 @@
-import { LocatorMap } from './locator.interface';
+import { LocatorDefinition } from '../types/locator.types';
 
-export const chatbotLocators: LocatorMap = {
+export type LocatorMap = Record<string, LocatorDefinition>;
+
+export const chatbotLocators = {
   chatbotIcon: {
     strategy: 'role',
     value: 'image',
-    options: { index: 0 }
-  },
-
-  locationAccess:{
-    strategy: 'text',
-    value: 'Allow',
-  },
-
-  neverAllow:{
-    strategy: 'text',
-    value: 'Never Allow',
-  },
-
-  blockLocationAccess:{
-    strategy: 'text',
-    value: 'Block',
+    options: { index: 0 },
   },
 
   messageInput: {
     strategy: 'testId',
-    value: 'chat-input'
+    value: 'chat-input',
   },
 
   sendButton: {
     strategy: 'testId',
-    value: 'send-btn'
+    value: 'send-btn',
   },
 
   botResponse: {
     strategy: 'testId',
-    value: 'bot-response'
-  }
-};
+    value: 'bot-response',
+  },
+} as const satisfies LocatorMap;

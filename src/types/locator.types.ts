@@ -4,7 +4,12 @@ export type LocatorStrategy =
   | 'css'
   | 'id'
   | 'class'
-  | 'text';
+  | 'text'
+  | 'name'
+  | 'label'
+  | 'placeholder'
+  | 'htmlElement'
+
 
 export interface LocatorDefinition {
   strategy: LocatorStrategy;

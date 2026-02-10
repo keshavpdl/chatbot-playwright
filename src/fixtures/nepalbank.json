@@ -1,9 +1,0 @@
-{
-  "fallback": {
-    "enabled": true,
-    "messages": [
-      "Please try again later.",
-      "I couldn't process your request."
-    ]
-  }
-}

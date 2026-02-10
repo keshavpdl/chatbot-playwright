@@ -11,7 +11,7 @@ export class BasePage {
     this.page = page;
   }
 
-  async navigate(): Promise<void> {
+  async navigateToDashboard(): Promise<void> {
     if (!ENV.baseUrl) {
       throw new Error('ENV.baseUrl is not defined');
     }
@@ -20,4 +20,19 @@ export class BasePage {
       waitUntil: 'domcontentloaded'
     });
   }
+
+  async navigateToCrm(): Promise<void> {
+    if (!ENV.crmConfig.url) {
+      throw new Error('ENV.crmConfig.url is not defined');
+    }
+
+    await this.page.goto(ENV.crmConfig.url, {
+      waitUntil: 'domcontentloaded'
+    });
+  }
+
+  async waitFor(seconds: number): Promise<void> {
+    await this.page.waitForTimeout(seconds * 1000);
+  }
+
 }

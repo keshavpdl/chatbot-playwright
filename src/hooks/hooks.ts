@@ -27,7 +27,7 @@ const LOG_DIR = path.join(process.cwd(), 'logs');
 async function clearFolder(dir: string) {
   try {
     await fs.rm(dir, { recursive: true, force: true });
-  } catch (_) {}
+  } catch (_) { }
   await fs.mkdir(dir, { recursive: true });
 }
 
@@ -37,7 +37,7 @@ async function convertWebmToMp4(webmPath: string, mp4Path: string) {
       `ffmpeg -y -i "${webmPath}" -c:v libx264 -preset fast -pix_fmt yuv420p "${mp4Path}"`
     );
     await fs.unlink(webmPath);
-    logger.info(`🎥 Video converted: ${mp4Path}`);
+    logger.info(`Video converted: ${mp4Path}`);
   } catch (err) {
     logger.error(`Video conversion failed: ${(err as Error).message}`);
   }
@@ -51,13 +51,11 @@ BeforeAll(async () => {
     clearFolder(VIDEO_DIR),
     clearFolder(LOG_DIR),
   ]);
-  logger.info('🧹 Artifacts cleaned before test run');
+  logger.info('Artifacts cleaned before test run');
 });
 
 Before({ timeout: 30000 }, async () => {
-  browser = await chromium.launch({
-    headless: ENV.headless,
-  });
+  browser = await chromium.launch({ headless: ENV.headless });
 
   context = await browser.newContext({
     recordVideo: { dir: VIDEO_DIR, size: { width: 1280, height: 720 } },
@@ -76,7 +74,7 @@ After({ timeout: 30000 }, async function (scenario) {
         `screenshot-${timestamp}.png`
       );
       await page.screenshot({ path: screenshotPath, fullPage: true });
-      logger.error(`📸 Screenshot saved: ${screenshotPath}`);
+      logger.error(`Screenshot saved: ${screenshotPath}`);
     }
 
     // Always close page & context (required for video finalization)

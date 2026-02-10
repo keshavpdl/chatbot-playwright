@@ -1,18 +1,45 @@
 import * as dotenv from 'dotenv';
 import * as path from 'path';
+import fs from 'fs';
 
-const client = process.env.CLIENT;
+const ENV_NAME = process.env.ENV || 'dev';
+const CLIENT = process.env.CLIENT;
+const CRM = process.env.CRM || 'keepme';
 
-if (!client) {
-  throw new Error("CLIENT not specified");
-}
+if (!CLIENT) throw new Error('CLIENT environment variable not specified');
 
-const envPath = path.resolve(`configs/env/.env.${client}`);
+const paths = [
+  path.resolve(`configs/env/base.env`),
+  path.resolve(`configs/env/${ENV_NAME}.env`),
+  path.resolve(`configs/clients/${CLIENT}.env`),
+  path.resolve(`configs/crm/${CRM}.env`)
+];
 
-dotenv.config({ path: envPath });
+// Load in order: base → env → client → CRM
+paths.forEach(p => {
+  if (!fs.existsSync(p)) {
+    console.warn(`Env file not found: ${p}`);
+    return;
+  }
+  dotenv.config({ path: p, override: true });
+});
 
 export const ENV = {
+  env: ENV_NAME,
+  client: CLIENT,
+  crm: CRM,
+  headless: process.env.HEADLESS !== 'true',
   baseUrl: process.env.BASE_URL!,
-  timeout: Number(process.env.TIMEOUT || 30000),
-  headless: process.env.HEADLESS !== 'false'
+  email: process.env.EMAIL!,
+  password: process.env.PASSWORD!,
+  timeout: Number(process.env.TIMEOUT ?? 30000),
+  retryAttempts: Number(process.env.RETRY_ATTEMPTS ?? 2),
+
+  crmConfig: {
+    type: process.env.CRM!,
+    url: process.env.CRM_URL!,
+    username: process.env.CRM_USERNAME,
+    password: process.env.CRM_PASSWORD,
+    apiKey: process.env.CRM_API_KEY
+  }
 };

@@ -1,5 +1,4 @@
 export const clients = [
-  'palmbot',
-  'nepalbank',
+  { name: 'cedardale', crms: ['cedardale.keepme'] },
   // Add new clients here
 ];
