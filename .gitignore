@@ -23,9 +23,9 @@ videos/
 logs/
 
 # Environment / Secrets
-.env
-.env.*
-!.env.example
+configs/env/*.env
+configs/clients/*.env
+configs/crm/*.env
 
 # TypeScript
 dist/

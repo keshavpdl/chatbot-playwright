@@ -10,3 +10,4 @@ Scenario: Login to keepme application
 
   Given user navigates to the CRM application
   And user logs in to CRM with valid credentials
+  And user waits for 5 seconds
