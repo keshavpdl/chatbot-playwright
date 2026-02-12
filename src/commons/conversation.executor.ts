@@ -1,38 +1,35 @@
 import { ChatbotPage } from '../pages/chatbot.page';
-import { IntentValidator } from '../commons/chatbot/intent.validator'
-import { BookingValidator } from '../commons/chatbot/booking.validator';
-import { FallbackValidator } from '../commons/chatbot/fallback.validator';
+import { ChatbotAssertionEngine } from '../commons/chatbot/assertion.engine';
+import { logger } from '../utils/logger';
 
 export async function executeConversationFlow(
     chatbot: ChatbotPage,
     fixture: any
 ): Promise<void> {
 
-    // Validate greeting first
+    logger.info('Starting conversation flow');
+
     if (fixture.greeting) {
-        await chatbot.validateGreetingContains(fixture.greeting.expectedKeywords[0]);
+        const greeting = await chatbot.getGreeting();
+
+        ChatbotAssertionEngine.validateGreeting(
+            greeting,
+            fixture.greeting.expectedKeywords
+        );
     }
 
     for (const step of fixture.conversation.flow) {
 
-        await chatbot.sendMessage(step.message);
+        const response = await chatbot.sendMessageAndWaitForResponse(step.message);
 
-        const response = await chatbot.getLatestResponse();
-
-        // Validate expected keywords for this step
-        IntentValidator.validateByExpectedKeywords(
+        ChatbotAssertionEngine.validateConversationStep(
             response,
-            step.expectedKeywords
+            step,
+            fixture
         );
-
-        // Ensure fallback not triggered unexpectedly
-        if (fixture.fallback?.enabled) {
-            FallbackValidator.ensureNoFallback(
-                response,
-                fixture.fallback.messages
-            );
-        }
     }
+
+    logger.info('Conversation flow completed successfully');
 }
 
 export async function validateBooking(
@@ -42,8 +39,7 @@ export async function validateBooking(
 
     const response = await chatbot.getLatestResponse();
 
-    BookingValidator.validateConfirmation(
-        response,
-        fixture.booking.confirmationKeywords
-    );
+    ChatbotAssertionEngine.validateBooking(response, fixture);
+
+    logger.info('Booking validation completed successfully');
 }

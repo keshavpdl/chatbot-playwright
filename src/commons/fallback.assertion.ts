@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { logger } from './logger';
+import { logger } from '../utils/logger';
 
 export function validateFallbackResponse(
   actualResponse: string,

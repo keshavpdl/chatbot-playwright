@@ -1,26 +1,22 @@
-import { Page, Locator, expect, FrameLocator } from '@playwright/test';
+import { Page, Locator, FrameLocator, expect } from '@playwright/test';
 import { BasePage } from './base.page';
 import { chatbotLocators } from '../locators/chatbot.locators';
-import { resolveLocator } from '../commons/locator.resolver';
+import { resolveLocator } from '../utils/locator.resolver';
+import { logger } from '../utils/logger';
 
 export class ChatbotPage extends BasePage {
     private readonly frame: FrameLocator;
-
     private readonly messageInput: Locator;
     private readonly sendButton: Locator;
-    private readonly latestBotMessage: Locator;
     private readonly botMessages: Locator;
 
     constructor(page: Page) {
         super(page);
 
-        // Scope everything to iframe
         this.frame = this.page.frameLocator(chatbotLocators.chatbotIframe.value);
 
-        // Resolve locators INSIDE iframe
         this.messageInput = resolveLocator(this.frame, chatbotLocators.messageInputField);
         this.sendButton = resolveLocator(this.frame, chatbotLocators.sendButton);
-        this.latestBotMessage = resolveLocator(this.frame, chatbotLocators.botMessageText);
         this.botMessages = resolveLocator(this.frame, chatbotLocators.botMessages);
     }
 
@@ -28,41 +24,59 @@ export class ChatbotPage extends BasePage {
         const icon = resolveLocator(this.page, chatbotLocators.chatbotIcon);
         await icon.waitFor({ state: 'visible' });
         await icon.click();
+
+        logger.info('Chatbot opened successfully');
     }
 
-    async validateGreetingContains(expectedText: string, timeout = 10000): Promise<void> {
-        await expect(this.latestBotMessage).toBeVisible({ timeout });
-        await expect(this.latestBotMessage).toContainText(expectedText, { timeout });
+    async getGreeting(timeout = 10000): Promise<string> {
+        const firstMessage = this.botMessages.first();
+        await expect(firstMessage).toBeVisible({ timeout });
+
+        const greeting = (await firstMessage.innerText()).trim();
+
+        logger.info(`Greeting message found: ${greeting}`);
+        return greeting;
     }
 
-    async sendMessage(message: string): Promise<void> {
+    async sendMessageAndWaitForResponse(
+        message: string,
+        timeout = 15000
+    ): Promise<string> {
+
         await this.messageInput.waitFor({ state: 'visible' });
-        await this.messageInput.pressSequentially(message);
+
+        const initialCount = await this.botMessages.count();
+
+        logger.info(`Message send: ${message}`);
+
+        await this.messageInput.fill(message);
         await this.sendButton.click();
+
+        await expect(async () => {
+            const newCount = await this.botMessages.count();
+            expect(newCount).toBeGreaterThan(initialCount);
+        }).toPass({ timeout });
+
+        const latest = this.botMessages.last();
+        await expect(latest).not.toHaveText('', { timeout });
+
+        // small stabilization wait for streaming bots
+        await this.page.waitForTimeout(500);
+
+        const response = (await latest.innerText()).trim();
+
+        logger.info(`Message received: ${response}`);
+
+        return response;
     }
 
+    async getLatestResponse(): Promise<string> {
+        const latest = this.botMessages.last();
+        await expect(latest).toBeVisible();
+        const response = (await latest.innerText()).trim();
 
-    async getLatestResponse(timeout = 10000): Promise<string> {
-        // Selector to find li.sent that comes after the last li.replies
-        const responseLocator = this.frame.locator(`${chatbotLocators.botMessages.value}`).last();
+        logger.info(`Latest response fetched: ${response}`);
 
-        await expect(responseLocator).toBeVisible({ timeout });
-        await expect(responseLocator).not.toHaveText('', { timeout });
-
-        return (await responseLocator.innerText()).trim();
-    }
-
-
-    async getAllResponses(): Promise<string[]> {
-        const count = await this.botMessages.count();
-        const responses: string[] = [];
-
-        for (let i = 0; i < count; i++) {
-            responses.push(
-                (await this.botMessages.nth(i).innerText()).trim()
-            );
-        }
-
-        return responses;
+        return response;
     }
 }

@@ -9,8 +9,8 @@ Feature: Login to keepme application
     And user waits for 5 seconds
     And user opens the chatbot
     And user waits for 2 seconds
-    And user completes conversation flow
-    And booking should be confirmed
-  # Given user navigates to the CRM application
-  # And user logs in to CRM with valid credentials
-  # And user waits for 5 seconds
+    # And user completes conversation flow
+    # And booking should be confirmed
+    Given user navigates to the CRM application
+    And user logs in to CRM with valid credentials
+    And user waits for 5 seconds

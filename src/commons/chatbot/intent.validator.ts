@@ -1,10 +1,4 @@
-export interface IntentDefinition {
-    keywords: string[];
-}
-
-export interface IntentMap {
-    [intentName: string]: IntentDefinition;
-}
+import { logger } from '../../utils/logger';
 
 export class IntentValidator {
     static validateByExpectedKeywords(
@@ -12,6 +6,7 @@ export class IntentValidator {
         expectedKeywords: string[],
         minimumMatch = 1
     ): void {
+
         const normalized = response.toLowerCase();
 
         const matches = expectedKeywords.filter(keyword =>
@@ -19,32 +14,14 @@ export class IntentValidator {
         );
 
         if (matches.length < minimumMatch) {
-            throw new Error(`
-Intent keyword validation failed.
+            logger.error(`Intent validation failed.
+Expected: ${expectedKeywords.join(', ')}
+Matched: ${matches.join(', ') || 'None'}
+Actual: ${response}`);
 
-Expected keywords: ${expectedKeywords.join(', ')}
-Matched keywords: ${matches.join(', ') || 'None'}
-Actual response: ${response}
-      `);
-        }
-    }
-
-    static validateIntent(
-        response: string,
-        intentName: string,
-        intents: IntentMap,
-        minimumMatch = 1
-    ): void {
-        const intent = intents[intentName];
-
-        if (!intent) {
-            throw new Error(`Intent "${intentName}" not found in configuration`);
+            throw new Error('Intent keyword validation failed.');
         }
 
-        this.validateByExpectedKeywords(
-            response,
-            intent.keywords,
-            minimumMatch
-        );
+        logger.info(`Intent validation passed. Matched: ${matches.join(', ')}`);
     }
 }

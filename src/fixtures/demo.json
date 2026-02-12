@@ -1,0 +1,74 @@
+{
+    "meta": {
+        "client": "healthplus",
+        "industry": "health_fitness"
+    },
+    "greeting": {
+        "expectedKeywords": [
+            "hello",
+            "welcome",
+            "assist",
+            "help"
+        ]
+    },
+    "conversation": {
+        "fullName": "Test User",
+        "emailOrMobile": "testuser@example.com",
+        "flow": [
+            {
+                "message": "Hi",
+                "expectedKeywords": [
+                    "hello",
+                    "assist",
+                    "help"
+                ]
+            },
+            {
+                "message": "I want to lose weight",
+                "expectedKeywords": [
+                    "weight",
+                    "fitness",
+                    "program",
+                    "trainer",
+                    "consultation"
+                ]
+            },
+            {
+                "message": "Do you have personal training?",
+                "expectedKeywords": [
+                    "personal",
+                    "trainer",
+                    "session",
+                    "plan",
+                    "custom"
+                ]
+            },
+            {
+                "message": "I would like to book a consultation",
+                "expectedKeywords": [
+                    "schedule",
+                    "booking",
+                    "consultation",
+                    "appointment"
+                ]
+            }
+        ]
+    },
+    "booking": {
+        "confirmationKeywords": [
+            "booked",
+            "confirmed",
+            "appointment scheduled",
+            "see you",
+            "successfully"
+        ]
+    },
+    "fallback": {
+        "enabled": true,
+        "messages": [
+            "Sorry, I didn't understand that.",
+            "Can you please rephrase?",
+            "I'm not sure I understood your request."
+        ]
+    }
+}

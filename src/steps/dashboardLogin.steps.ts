@@ -1,7 +1,7 @@
 // chatbot.steps.ts
 import { Given, When, Then, } from '@cucumber/cucumber';
 import { page } from '../hooks/hooks';
-import { logger } from '../commons/logger';
+import { logger } from '../utils/logger';
 
 import { ENV } from '../../configs/env/env.helper';
 import { DashboardLoginPage } from '../pages/dashboardLogin.page';

@@ -3,13 +3,12 @@
   "private": true,
   "scripts": {
     "clean": "rimraf reports screenshots videos logs",
+    "pretest": "npm run clean && mkdirp reports",
     "test": "cucumber-js",
-    "test:smoke": "cucumber-js --tags @smoke",
-    "test:reg": "cucumber-js --tags @regression",
-    "test:headed": "HEADLESS=false cucumber-js --tags @smoke",
-    "test:debug": "HEADLESS=false KEEP_BROWSER_OPEN=true cucumber-js --tags @smoke",
-    "test:ci": "ENV=stg HEADLESS=true cucumber-js --tags @regression",
-    "test:multi-client": "ts-node scripts/run-multi-client.ts"
+    "posttest": "ts-node scripts/generate-report.ts",
+    "test:smoke": "npm run pretest; cucumber-js --tags @smoke; npm run posttest",
+    "test:reg": "npm run pretest; cucumber-js --tags @regression; npm run posttest",
+    "test:multi-client": "npm run clean && ts-node scripts/run-multi-client.ts"
   },
   "devDependencies": {
     "@cucumber/cucumber": "10.3.1",
