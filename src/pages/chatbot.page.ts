@@ -1,54 +1,68 @@
-// import { Page } from '@playwright/test';
-// import { BasePage } from './base.page';
-// import { chatbotLocators } from '../locators/chatbot.locators';
-// import { resolveLocator } from '../commons/locator.resolver';
+import { Page, Locator, expect, FrameLocator } from '@playwright/test';
+import { BasePage } from './base.page';
+import { chatbotLocators } from '../locators/chatbot.locators';
+import { resolveLocator } from '../commons/locator.resolver';
 
-// export class ChatbotPage extends BasePage {
+export class ChatbotPage extends BasePage {
+    private readonly frame: FrameLocator;
 
-//   constructor(page: Page) {
-//     super(page);
-//   }
+    private readonly messageInput: Locator;
+    private readonly sendButton: Locator;
+    private readonly latestBotMessage: Locator;
+    private readonly botMessages: Locator;
 
-//   async openChatbot(): Promise<void> {
-//     await resolveLocator(this.page, chatbotLocators.chatbotIcon).click();
-//   }
+    constructor(page: Page) {
+        super(page);
 
-//   async allowLocationAccess(): Promise<void> {
-//     await this.page.evaluate(() => {
-//       navigator.permissions.query({ name: 'geolocation' }).then(result => {
-//         if (result.state === 'granted' || result.state === 'prompt') {
-//           // User will see the browser prompt
-//         }
-//       });
-//     });
-//   }
+        // Scope everything to iframe
+        this.frame = this.page.frameLocator(chatbotLocators.chatbotIframe.value);
 
-//   async denyLocationAccess(): Promise<void> {
-//     await this.page.evaluate(() => {
-//       navigator.permissions.query({ name: 'geolocation' }).then(result => {
-//         if (result.state === 'denied') {
-//           // Already denied
-//         }
-//       });
-//     });
-//   }
+        // Resolve locators INSIDE iframe
+        this.messageInput = resolveLocator(this.frame, chatbotLocators.messageInputField);
+        this.sendButton = resolveLocator(this.frame, chatbotLocators.sendButton);
+        this.latestBotMessage = resolveLocator(this.frame, chatbotLocators.botMessageText);
+        this.botMessages = resolveLocator(this.frame, chatbotLocators.botMessages);
+    }
 
-//   async blockLocationAccess(): Promise<void> {
-//     await this.page.route('**/*', route => {
-//       route.request().resourceType() === 'geolocation' ?
-//         route.abort() : route.continue();
-//     });
-//   }
+    async openChatbot(): Promise<void> {
+        const icon = resolveLocator(this.page, chatbotLocators.chatbotIcon);
+        await icon.waitFor({ state: 'visible' });
+        await icon.click();
+    }
 
-//   async sendMessage(msg: string): Promise<void> {
-//     const input = resolveLocator(this.page, chatbotLocators.messageInput);
-//     await input.fill(msg);
-//     await resolveLocator(this.page, chatbotLocators.sendButton).click();
-//   }
+    async validateGreetingContains(expectedText: string, timeout = 10000): Promise<void> {
+        await expect(this.latestBotMessage).toBeVisible({ timeout });
+        await expect(this.latestBotMessage).toContainText(expectedText, { timeout });
+    }
 
-//   async getResponse(): Promise<string> {
-//     const response = resolveLocator(this.page, chatbotLocators.botResponse);
-//     await response.waitFor({ state: 'visible' });
-//     return response.innerText();
-//   }
-// }
+    async sendMessage(message: string): Promise<void> {
+        await this.messageInput.waitFor({ state: 'visible' });
+        await this.messageInput.pressSequentially(message);
+        await this.sendButton.click();
+    }
+
+
+    async getLatestResponse(timeout = 10000): Promise<string> {
+        // Selector to find li.sent that comes after the last li.replies
+        const responseLocator = this.frame.locator(`${chatbotLocators.botMessages.value}`).last();
+
+        await expect(responseLocator).toBeVisible({ timeout });
+        await expect(responseLocator).not.toHaveText('', { timeout });
+
+        return (await responseLocator.innerText()).trim();
+    }
+
+
+    async getAllResponses(): Promise<string[]> {
+        const count = await this.botMessages.count();
+        const responses: string[] = [];
+
+        for (let i = 0; i < count; i++) {
+            responses.push(
+                (await this.botMessages.nth(i).innerText()).trim()
+            );
+        }
+
+        return responses;
+    }
+}

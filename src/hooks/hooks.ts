@@ -55,10 +55,11 @@ BeforeAll(async () => {
 });
 
 Before({ timeout: 30000 }, async () => {
-  browser = await chromium.launch({ headless: ENV.headless });
+  browser = await chromium.launch({ headless: ENV.headless, args: ['--start-maximized'] });
 
   context = await browser.newContext({
-    recordVideo: { dir: VIDEO_DIR, size: { width: 1280, height: 720 } },
+    viewport: null,
+    recordVideo: { dir: VIDEO_DIR, size: { width: 1920, height: 1080 } },
   });
 
   page = await context.newPage();

@@ -1,66 +1,34 @@
-// // chatbot.steps.ts
-// import { Given, When, Then } from '@cucumber/cucumber';
-// import { page } from '../hooks/hooks';
-// import { ChatbotPage } from '../pages/chatbot.page';
-// import { expectNonEmptyResponse } from '../commons/assertions';
-// import { logger } from '../commons/logger';
-// import { fixture } from '../commons/fixture.helper';
-// import { validateFallbackResponse } from '../commons/fallback.assertion';
+import { Given, When, Then } from '@cucumber/cucumber';
+import { page } from '../hooks/hooks';
+import { ChatbotPage } from '../pages/chatbot.page';
+import { fixture } from '../commons/fixture.helper';
+import { executeConversationFlow, validateBooking } from '../commons/conversation.executor';
+import { FallbackValidator } from '../commons/chatbot/fallback.validator';
 
-// let chatbot: ChatbotPage;
+let chatbot: ChatbotPage;
 
-// Given('user navigates to the chatbot application', async () => {
-//   // Instantiate after page is ready
+Given('user opens the chatbot', async () => {
+    chatbot = new ChatbotPage(page);
+    await chatbot.openChatbot();
+});
 
-//   chatbot = new ChatbotPage(page);
+When('user completes conversation flow', async () => {
+    await executeConversationFlow(chatbot, fixture);
+});
 
-//   logger.info('Navigating to chatbot application');
-//   await chatbot.navigate();
-// });
+Then('booking should be confirmed', async () => {
+    await validateBooking(chatbot, fixture);
+});
 
-// Given('user opens the chatbot', async () => {
-//   logger.info('Opening chatbot widget');
-//   await chatbot.openChatbot();
-// });
+Then('bot should respond with fallback', async () => {
+    const response = await chatbot.getLatestResponse();
 
-// When('user allows location access', async () => {
-//   if (!chatbot) throw new Error('ChatbotPage not initialized');
-//   logger.info('Allowing location access');
-//   await chatbot.allowLocationAccess();
-// });
+    if (!fixture.fallback?.enabled) {
+        throw new Error('Fallback validation disabled for this client');
+    }
 
-// When('user denies location access', async () => {
-//   if (!chatbot) throw new Error('ChatbotPage not initialized');
-//   logger.info('Denying location access');
-//   await chatbot.denyLocationAccess();
-// });
-
-// When('user blocks location access', async () => {
-//   if (!chatbot) throw new Error('ChatbotPage not initialized');
-//   logger.info('Blocking location access');
-//   await chatbot.blockLocationAccess();
-// });
-
-// When('user sends message {string}', async (msg: string) => {
-//   if (!chatbot) throw new Error('ChatbotPage not initialized');
-//   logger.info(`Sending message: ${msg}`);
-//   await chatbot.sendMessage(msg);
-// });
-
-// Then('bot should respond', async () => {
-//   if (!chatbot) throw new Error('ChatbotPage not initialized');
-//   const response = await chatbot.getResponse();
-//   logger.info(`Bot response: ${response}`);
-//   expectNonEmptyResponse(response);
-// });
-
-// Then('bot should respond with fallback', async () => {
-//   if (!chatbot) throw new Error('ChatbotPage not initialized');
-//   const response = await chatbot.getResponse();
-
-//   if (!fixture.fallback?.enabled) {
-//     throw new Error('Fallback validation is disabled for this client');
-//   }
-
-//   validateFallbackResponse(response, fixture.fallback.messages);
-// });
+    FallbackValidator.validateFallback(
+        response,
+        fixture.fallback.messages
+    );
+});
