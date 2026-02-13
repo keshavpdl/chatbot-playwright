@@ -5,7 +5,7 @@ import path from 'path';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import { ENV } from '../../configs/env/env.helper';
-import { logger } from '../commons/logger';
+import { logger } from '../utils/logger';
 import { generate } from 'multiple-cucumber-html-reporter';
 
 const execAsync = promisify(exec);
@@ -18,9 +18,11 @@ export let page: Page;
 const KEEP_BROWSER_OPEN = process.env.KEEP_BROWSER_OPEN === 'true';
 
 // Artifact folders
-const SCREENSHOT_DIR = path.join(process.cwd(), 'screenshots');
-const VIDEO_DIR = path.join(process.cwd(), 'videos');
-const LOG_DIR = path.join(process.cwd(), 'logs');
+const CLIENT = process.env.CLIENT || 'report';
+const SCREENSHOT_DIR = path.join(process.cwd(), 'screenshots', CLIENT);
+const VIDEO_DIR = path.join(process.cwd(), 'videos', CLIENT);
+const LOG_DIR = path.join(process.cwd(), 'logs', CLIENT);
+const REPORTS_DIR = path.join(process.cwd(), 'reports');
 
 // -------------------- Helpers --------------------
 
@@ -46,12 +48,28 @@ async function convertWebmToMp4(webmPath: string, mp4Path: string) {
 // -------------------- Hooks --------------------
 
 BeforeAll(async () => {
+  const client = process.env.CLIENT || 'report';
+  const htmlReportDir = path.join(REPORTS_DIR, 'html', client === 'report' ? 'default' : client);
+  const jsonReportPath = path.join(REPORTS_DIR, `${client}.json`);
+
+  // Ensure directories exist
+  await Promise.all([
+    fs.mkdir(REPORTS_DIR, { recursive: true }),
+    fs.mkdir(SCREENSHOT_DIR, { recursive: true }),
+    fs.mkdir(VIDEO_DIR, { recursive: true }),
+    fs.mkdir(LOG_DIR, { recursive: true }),
+  ]);
+
+  // Clear specific artifacts for this run
   await Promise.all([
     clearFolder(SCREENSHOT_DIR),
     clearFolder(VIDEO_DIR),
     clearFolder(LOG_DIR),
+    // Clear specific HTML report folder for this client
+    fs.rm(htmlReportDir, { recursive: true, force: true }).then(() => fs.mkdir(htmlReportDir, { recursive: true })),
   ]);
-  logger.info('Artifacts cleaned before test run');
+
+  logger.info(`Artifacts cleaned for client: ${client}`);
 });
 
 Before({ timeout: 30000 }, async () => {
@@ -103,35 +121,40 @@ After({ timeout: 30000 }, async function (scenario) {
   }
 });
 
+// AfterAll(async () => {
+//   try {
+//     const jsonReportPath = path.join(process.cwd(), 'reports/report.json');
+//     const htmlReportDir = path.join(process.cwd(), 'reports/html');
+
+//     await fs.access(jsonReportPath);
+
+//     generate({
+//       jsonDir: path.dirname(jsonReportPath),
+//       reportPath: htmlReportDir,
+//       metadata: {
+//         browser: { name: 'chromium', version: 'latest' },
+//         device: 'Local / CI',
+//         platform: { name: process.platform, version: process.version },
+//       },
+//       customData: {
+//         title: 'Execution Info',
+//         data: [
+//           { label: 'Project', value: 'Palm Mind Chatbot' },
+//           { label: 'Environment', value: ENV.headless ? 'CI' : 'Local' },
+//           { label: 'Executed At', value: new Date().toLocaleString() },
+//         ],
+//       },
+//     });
+
+//     logger.info(`HTML report generated → ${htmlReportDir}`);
+//     await fs.unlink(jsonReportPath);
+
+//   } catch {
+//     logger.warn('No JSON report found, skipping HTML generation');
+//   }
+// });
+
 AfterAll(async () => {
-  try {
-    const jsonReportPath = path.join(process.cwd(), 'reports/report.json');
-    const htmlReportDir = path.join(process.cwd(), 'reports/html');
-
-    await fs.access(jsonReportPath);
-
-    generate({
-      jsonDir: path.dirname(jsonReportPath),
-      reportPath: htmlReportDir,
-      metadata: {
-        browser: { name: 'chromium', version: 'latest' },
-        device: 'Local / CI',
-        platform: { name: process.platform, version: process.version },
-      },
-      customData: {
-        title: 'Execution Info',
-        data: [
-          { label: 'Project', value: 'Palm Mind Chatbot' },
-          { label: 'Environment', value: ENV.headless ? 'CI' : 'Local' },
-          { label: 'Executed At', value: new Date().toLocaleString() },
-        ],
-      },
-    });
-
-    logger.info(`HTML report generated → ${htmlReportDir}`);
-    await fs.unlink(jsonReportPath);
-
-  } catch {
-    logger.warn('No JSON report found, skipping HTML generation');
-  }
+  // HTML report generation moved to scripts/generate-report.ts 
+  // because cucumber-js finishes writing the JSON report AFTER all hooks.
 });
