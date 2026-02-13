@@ -9,24 +9,46 @@ const TAGS = process.env.TAGS || '@regression';
 // clients array example
 // clients = [
 //   { name: 'keepme', crms: ['zoho', 'keepme'] },
-//   { name: 'cedardale', crms: ['hubspot'] }
-// ];
+const fs = require('fs');
+const path = require('path');
 
-clients.forEach(clientObj => {
-  const clientName = clientObj.name;
+const runTests = async () => {
+  const REPORTS_DIR = path.join(process.cwd(), 'reports');
+  if (!fs.existsSync(REPORTS_DIR)) {
+    fs.mkdirSync(REPORTS_DIR, { recursive: true });
+  }
 
-  clientObj.crms.forEach(crm => {
-    const cmd = `cross-env ENV=${ENV} CLIENT=${clientName} CRM=${crm} HEADLESS=${HEADLESS} cucumber-js --tags ${TAGS}`;
+  const clientPromises: Promise<void>[] = [];
 
-    console.log(`\n🔹 Running ${TAGS} for ${clientName}/${crm} (${HEADLESS ? 'headless' : 'headed'})\n`);
+  for (const clientObj of clients) {
+    const clientName = clientObj.name;
 
-    const child = exec(cmd);
+    for (const crm of clientObj.crms) {
+      const promise = new Promise<void>((resolve) => {
+        const cmd = `cross-env ENV=${ENV} CLIENT=${clientName} CRM=${crm} HEADLESS=${HEADLESS} cucumber-js --tags ${TAGS}`;
+        const reportCmd = `cross-env CLIENT=${clientName} npm run posttest`;
 
-    child.stdout?.pipe(process.stdout);
-    child.stderr?.pipe(process.stderr);
+        console.log(`\n🔹 Starting ${TAGS} for ${clientName}/${crm} (${HEADLESS ? 'headless' : 'headed'})\n`);
 
-    child.on('exit', code => {
-      console.log(`\n ${clientName}/${crm} finished with exit code ${code}\n`);
-    });
-  });
+        const child = exec(`${cmd}; ${reportCmd}`);
+
+        child.stdout?.pipe(process.stdout);
+        child.stderr?.pipe(process.stderr);
+
+        child.on('exit', code => {
+          console.log(`\n  ${clientName}/${crm} finished with exit code ${code}\n`);
+          resolve();
+        });
+      });
+      clientPromises.push(promise);
+    }
+  }
+
+  await Promise.all(clientPromises);
+  console.log('\n All multi-client tests completed.\n');
+};
+
+runTests().catch(err => {
+  console.error('Multi-client execution failed:', err);
+  process.exit(1);
 });
