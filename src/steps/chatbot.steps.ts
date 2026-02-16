@@ -1,9 +1,9 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { page } from '../hooks/hooks';
 import { ChatbotPage } from '../pages/chatbot.page';
-import { fixture } from '../commons/fixture.helper';
+import { fixture } from '../utils/fixture.helper';
 import { executeConversationFlow, validateBooking } from '../commons/conversation.executor';
-import { FallbackValidator } from '../commons/chatbot/fallback.validator';
+import { ChatbotAssertionEngine } from '../commons/chatbot/assertion.engine';
 
 let chatbot: ChatbotPage;
 
@@ -21,13 +21,14 @@ Then('booking should be confirmed', async () => {
 });
 
 Then('bot should respond with fallback', async () => {
+
     const response = await chatbot.getLatestResponse();
 
     if (!fixture.fallback?.enabled) {
         throw new Error('Fallback validation disabled for this client');
     }
 
-    FallbackValidator.validateFallback(
+    ChatbotAssertionEngine.validateGreeting(
         response,
         fixture.fallback.messages
     );

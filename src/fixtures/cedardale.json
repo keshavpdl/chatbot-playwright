@@ -1,9 +1,11 @@
 {
   "meta": {
-    "client": "healthplus",
+    "client": "cedardale",
+    "clientName": "CEDARDALE HEALTH",
     "industry": "health_fitness"
   },
   "greeting": {
+    "expectedMessage": "Cedar your AI assistant",
     "expectedKeywords": [
       "hello",
       "welcome",
@@ -12,8 +14,9 @@
     ]
   },
   "conversation": {
-    "fullName": "Test User",
-    "emailOrMobile": "testuser@example.com",
+    "fullName": "Keepme Test User",
+    "emailOrMobile": "kepme@test.io",
+    "phone": "5551234567",
     "flow": [
       {
         "message": "Hi",
@@ -30,7 +33,9 @@
           "fitness",
           "program",
           "trainer",
-          "consultation"
+          "goal",
+          "help",
+          "assist"
         ]
       },
       {
@@ -38,18 +43,94 @@
         "expectedKeywords": [
           "personal",
           "trainer",
+          "training",
           "session",
-          "plan",
-          "custom"
+          "offer"
         ]
       },
       {
         "message": "I would like to book a consultation",
         "expectedKeywords": [
-          "schedule",
-          "booking",
+          "personal",
+          "trainer",
           "consultation",
-          "appointment"
+          "schedule",
+          "book"
+        ]
+      },
+      {
+        "message": "Book a tour",
+        "expectedKeywords": [
+          "tour",
+          "schedule",
+          "book",
+          "time",
+          "when"
+        ]
+      },
+      {
+        "message": "Today",
+        "expectedKeywords": [
+          "tour",
+          "booking",
+          "date",
+          "when",
+          "time"
+        ]
+      },
+      {
+        "message": "4:00 PM",
+        "expectedKeywords": [
+          "available",
+          "slot",
+          "time",
+          "afternoon",
+          "evening",
+          "PM"
+        ]
+      },
+      {
+        "message": "DYNAMIC_TIME_SLOT",
+        "expectedKeywords": [
+          "available",
+          "slot",
+          "time",
+          "name",
+          "first",
+          "last"
+        ]
+      },
+      {
+        "message": "Keepme Test User",
+        "expectedKeywords": [
+          "name",
+          "last",
+          "email",
+          "contact",
+          "information",
+          "provide"
+        ]
+      },
+      {
+        "message": "kepme@test.io",
+        "expectedKeywords": [
+          "email",
+          "phone",
+          "contact",
+          "number",
+          "provide"
+        ]
+      },
+      {
+        "message": "5551234567",
+        "expectedKeywords": [
+          "confirm",
+          "thank",
+          "booking",
+          "booked",
+          "confirmed",
+          "scheduled",
+          "complete"
         ]
       }
     ]
@@ -58,9 +139,13 @@
     "confirmationKeywords": [
       "booked",
       "confirmed",
-      "appointment scheduled",
-      "see you",
-      "successfully"
+      "scheduled",
+      "thank you",
+      "tour",
+      "today",
+      "confirmation",
+      "complete",
+      "way"
     ]
   },
   "fallback": {

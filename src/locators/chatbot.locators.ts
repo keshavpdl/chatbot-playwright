@@ -26,7 +26,10 @@ export const chatbotLocators = {
     value: '#message-module .message-section',
   },
 
-  /* Messages */
+  /* Messages - Swapped based on observed DOM behavior:
+     li.sent = Bot Responses
+     li.replies = User Inputs
+  */
   allMessages: {
     strategy: 'css',
     value: '#message-module li.sent, #message-module li.replies',
@@ -34,22 +37,22 @@ export const chatbotLocators = {
 
   botMessages: {
     strategy: 'css',
-    value: '#message-module li.sent',
+    value: '#message-module li.sent #utterPara',
   },
 
   userMessages: {
     strategy: 'css',
-    value: '#message-module li.replies',
+    value: '#message-module li.replies #repliesPara',
   },
 
   latestBotMessage: {
     strategy: 'css',
-    value: '#message-module li.sent:last-of-type',
+    value: '#message-module li.sent:last-of-type #utterPara',
   },
 
   latestUserMessage: {
     strategy: 'css',
-    value: '#message-module li.replies:last-of-type',
+    value: '#message-module li.replies:last-of-type #repliesPara',
   },
 
   botMessageText: {

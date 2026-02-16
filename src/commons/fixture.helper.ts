@@ -35,4 +35,3 @@ export const fixture = (() => {
   console.log(`Loaded fixture for client: ${clientName}`);
   return data;
 })();
-
