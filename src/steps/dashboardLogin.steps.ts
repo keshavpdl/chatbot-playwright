@@ -38,5 +38,16 @@ Then('user select client from table', async () => {
     await login.selectClientFromTable();
 });
 
+Then('user select location', async () => {
+    await login.selectLocation();
+});
+
+Then('user clicks on Agent Tranning', async () => {
+    await login.selectAgentTranning();
+});
+
+
+
+
 
 

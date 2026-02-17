@@ -4,6 +4,8 @@ import fs from 'fs';
 
 const ENV_NAME = process.env.ENV || 'dev';
 const CLIENT = process.env.CLIENT;
+const CLIENT_NAME = process.env.CLIENT_NAME;
+const LOCATION = process.env.LOCATION;
 const CRM = process.env.CRM || 'keepme';
 
 if (!CLIENT) throw new Error('CLIENT environment variable not specified');
@@ -27,6 +29,8 @@ paths.forEach(p => {
 export const ENV = {
   env: ENV_NAME,
   client: CLIENT,
+  clientName: CLIENT_NAME!,
+  location: LOCATION!,
   crm: CRM,
   headless: process.env.HEADLESS !== 'true',
   baseUrl: process.env.BASE_URL!,
@@ -34,12 +38,14 @@ export const ENV = {
   password: process.env.PASSWORD!,
   timeout: Number(process.env.TIMEOUT ?? 30000),
   retryAttempts: Number(process.env.RETRY_ATTEMPTS ?? 2),
-
+  
   crmConfig: {
     type: process.env.CRM!,
     url: process.env.CRM_URL!,
     username: process.env.CRM_USERNAME,
     password: process.env.CRM_PASSWORD,
-    apiKey: process.env.CRM_API_KEY
+    apiKey: process.env.CRM_API_KEY,
+    apibaseurl: process.env.API_BASE_URL!,
+    leadFname : process.env.LEAD_NAME
   }
 };

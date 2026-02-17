@@ -18,6 +18,7 @@ export const loginLocators = {
         strategy: 'text',
         value: 'Sign In',
     },
+
     searchClientInput: {
         strategy: 'placeholder',
         value: 'Search clients...',
@@ -25,7 +26,27 @@ export const loginLocators = {
 
     selectClientFromTable: {
         strategy: 'htmlElement',
-        value: `tr:has-text("${ENV.client}")`,
+        value: `tr:has-text("${ENV.clientName}")`,
     },
+
+    testAgent: {
+        strategy: 'xpath',
+        value: '//button[@id="iframe-button"]',
+    },
+
+    locationbox: {
+        strategy: 'xpath',
+        value: '//div[@id="venue-bot-location-filter-ts-control"]',
+    },
+    
+    locationInput: {
+        strategy: 'xpath',
+        value: '//input[@class="dropdown-input"]',
+    },
+
+    selectlocation: {
+        strategy: 'xpath',
+        value: '//div[@role="option"]',
+    }
 
 } as const satisfies LocatorMap;

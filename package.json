@@ -3,18 +3,20 @@
   "private": true,
   "scripts": {
     "clean": "rimraf reports screenshots videos logs",
-    "test": "cucumber-js",
-    "test:smoke": "cucumber-js --tags @smoke",
-    "test:reg": "cucumber-js --tags @regression",
-    "test:headed": "HEADLESS=false cucumber-js --tags @smoke",
-    "test:debug": "HEADLESS=false KEEP_BROWSER_OPEN=true cucumber-js --tags @smoke",
-    "test:ci": "ENV=stg HEADLESS=true cucumber-js --tags @regression",
-    "test:multi-client": "ts-node scripts/run-multi-client.ts"
+    "test:smoke:keepme": "cross-env cucumber-js --tags \"@smoke and (@KeepmeCRM or @KeepmeAPI)\"",
+    "test:smoke:perfectgym": "cross-env cucumber-js --tags \"@smoke and (@PerfectgymCRM or @PerfectgymAPI)\"",
+    "test:smoke": "cross-env cucumber-js --tags @smoke",
+    "test:reg": "cross-env cucumber-js --tags @regression",
+    "test:headed": "cross-env HEADLESS=false cucumber-js --tags @smoke",
+    "test:debug": "cross-env HEADLESS=false KEEP_BROWSER_OPEN=true cucumber-js --tags @smoke",
+    "test:ci": "cross-env HEADLESS=true cucumber-js --tags @regression",
+    "test:multi-client": "cross-env ts-node scripts\run-multi-client.ts",
+    "test:e2e": "playwright test -c playwright.config.ts"
   },
   "devDependencies": {
     "@cucumber/cucumber": "10.3.1",
     "@playwright/test": "^1.58.2",
-    "@types/node": "20.11.0",
+    "@types/node": "20.11.19",
     "cross-env": "^10.1.0",
     "dotenv": "16.4.5",
     "multiple-cucumber-html-reporter": "^3.9.3",

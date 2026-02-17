@@ -26,4 +26,39 @@ export class CrmLoginPage extends BasePage {
     async waitFor(seconds: number): Promise<void> {
         await this.page.waitForTimeout(seconds * 1000);
     }
+
+    async switchtoSales(): Promise<void> {        
+        await resolveLocator(this.page, crmLoginLocators.switchtoSales).click();        
+        console.log("click switch to sales!!");
+    }
+
+    async leadsNavItem(): Promise<void> {        
+        await resolveLocator(this.page, crmLoginLocators.leadsNavItem).click();        
+        console.log("click leads nav item!!");
+    }
+
+    async searchForLead(): Promise<void> {        
+        await resolveLocator(this.page, crmLoginLocators.search).fill("Keepmerakshan");        
+        console.log("Search for LeadName!!");
+    }
+
+    async selectLead(): Promise<void> {
+        const leadxpath = resolveLocator(this.page, crmLoginLocators.Lead);
+        console.log("lead xpath:", leadxpath);        
+        await resolveLocator(this.page, crmLoginLocators.Lead).click();        
+        console.log("click on Lead!!");
+    }
+
+    async getStatus(): Promise<string> {
+        const statustxt = (await resolveLocator(this.page, crmLoginLocators.leadstatus).innerText()).trim();        
+        console.log("Lead status text:", statustxt);        
+        return statustxt;
+    }
+
+    async outcomeStatus(): Promise<string> {
+        const outcomestatustxt = (await resolveLocator(this.page, crmLoginLocators.outcomeStatus).innerText()).trim();        
+        console.log("Outcome status text:", outcomestatustxt);        
+        return outcomestatustxt;
+    }
+
 }

@@ -9,7 +9,8 @@ export type LocatorStrategy =
   | 'label'
   | 'placeholder'
   | 'htmlElement'
-
+  | 'xpath'
+  | 'title'
 
 export interface LocatorDefinition {
   strategy: LocatorStrategy;

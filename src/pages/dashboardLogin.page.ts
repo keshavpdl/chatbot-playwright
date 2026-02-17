@@ -22,10 +22,28 @@ export class DashboardLoginPage extends BasePage {
     }
 
     async searchClient(): Promise<void> {
-        await resolveLocator(this.page, loginLocators.searchClientInput).fill(ENV.client);
+        console.log("dashboardLogin Client name", ENV.clientName);
+        await resolveLocator(this.page, loginLocators.searchClientInput).fill(ENV.clientName);
     }
 
     async selectClientFromTable(): Promise<void> {
         await resolveLocator(this.page, loginLocators.selectClientFromTable).click();
+        console.log("Script ends here!!");                
     }
+
+    async selectLocation(): Promise<void> {
+        await resolveLocator(this.page, loginLocators.locationbox).click();
+        console.log("Choose location:", ENV.location);
+        await resolveLocator(this.page, loginLocators.locationInput).fill(ENV.location);
+        await this.page.waitForTimeout(5000);
+        await resolveLocator(this.page, loginLocators.selectlocation).click();
+    }
+
+    async selectAgentTranning(): Promise<void> {
+        //await resolveLocator(this.page, loginLocators.selectAgentTranning).click();
+        await resolveLocator(this.page, loginLocators.testAgent).click();
+        console.log("click agent traning!!");
+    }
+
+
 }

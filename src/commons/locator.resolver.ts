@@ -36,6 +36,12 @@ export function resolveLocator(
     case 'htmlElement':
       return page.locator(def.value);
 
+    case 'xpath':
+      return page.locator(`xpath=${def.value}`);
+
+    case 'title':
+      return page.locator(def.value);
+
     default:
       throw new Error(`Unsupported locator strategy: ${def.strategy}`);
   }

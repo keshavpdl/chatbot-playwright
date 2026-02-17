@@ -3,7 +3,12 @@ export const ALLOWED_TAGS = [
   '@regression',
   '@fallback',
   '@critical',
-  '@sanity'
+  '@sanity',
+  '@keepme',
+  '@KeepmeCRM',
+  '@KeepmeAPI',
+  '@PerfectgymCRM',
+  '@PerfectgymAPI'
 ] as const;
 
 export type AllowedTag = typeof ALLOWED_TAGS[number];

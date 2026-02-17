@@ -1,4 +1,14 @@
 {
+  "booking":{
+    "bookingday": "Tomorrow",
+    "bookingtime": "9:00 AM",
+    "Firstname": "Keepmerakshan",
+    "Lastname": "Testdangol",
+    "email": "rakshan@keepme.ai",
+    "phone": "+9779860664388",
+    "venue_id": "1"
+  },
+
   "fallback": {
     "enabled": true,
     "messages": [
@@ -11,5 +21,14 @@
     "Hello",
     "Hi",
     "Good morning"
-  ]
+  ],
+  "bookingSuccess": [
+    "booked",
+    "booked Successfully",
+    "Confirmation are on the way"
+  ],
+  "keepme_crm":{
+    "leadStatus": "Tour",
+    "outcomeStatus": "Scheduled"
+  }
 }

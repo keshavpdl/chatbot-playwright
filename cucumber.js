@@ -7,7 +7,8 @@ module.exports = {
       "src/support/**/*.ts",
       "src/hooks/**/*.ts",
       "src/steps/**/*.ts",
-      "src/commons/**/*.ts"
+      "src/commons/**/*.ts",
+      "src/api/steps/**/*.ts"
     ],
     format: [
       "progress",

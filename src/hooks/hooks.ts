@@ -7,12 +7,14 @@ import { promisify } from 'util';
 import { ENV } from '../../configs/env/env.helper';
 import { logger } from '../commons/logger';
 import { generate } from 'multiple-cucumber-html-reporter';
+import { ApiRequest } from '../api/apiRequest';
 
 const execAsync = promisify(exec);
 
 let browser: Browser;
 let context: BrowserContext;
 export let page: Page;
+export let apiRequest: ApiRequest;
 
 // Flags
 const KEEP_BROWSER_OPEN = process.env.KEEP_BROWSER_OPEN === 'true';
@@ -55,13 +57,19 @@ BeforeAll(async () => {
 });
 
 Before({ timeout: 30000 }, async () => {
-  browser = await chromium.launch({ headless: ENV.headless });
+  browser = await chromium.launch({ headless: ENV.headless, 
+    args: ENV.headless ? [] : ['--start-maximized'],
+   });
 
   context = await browser.newContext({
+    viewport: null,
     recordVideo: { dir: VIDEO_DIR, size: { width: 1280, height: 720 } },
   });
 
   page = await context.newPage();
+
+  apiRequest = new ApiRequest();
+  await apiRequest.init();
 });
 
 After({ timeout: 30000 }, async function (scenario) {
@@ -100,6 +108,7 @@ After({ timeout: 30000 }, async function (scenario) {
     logger.error(`After hook error: ${(err as Error).message}`);
     if (browser && !KEEP_BROWSER_OPEN) await browser.close();
   }
+  await apiRequest?.dispose();
 });
 
 AfterAll(async () => {
