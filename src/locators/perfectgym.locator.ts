@@ -23,19 +23,29 @@ export const perfectgymLocators = {
         value: 'baf\\:button.action.is-center.baf-button',
     },
 
-    switchtoSales: {
+    switchtoCRM: {
         strategy: 'xpath',
-        value: '//span[contains(text(),"Switch to Sales")]',
+        value: '//a[@baf-state="CRM2"]',
     },
 
-    leadsNavItem: {
+    leadHeading: {
         strategy: 'xpath',
-        value: '//span[contains(text(),"Leads")]',
+        value: '//h3[contains(text(),"Leads")]'
+    },
+
+    leadsTab: {
+        strategy: 'xpath',
+        value: '//a[@baf-state="CRM2.Dashboard.Leads"]',
+    },
+
+    activeLeads: {
+        strategy: 'xpath',
+        value: '//span[contains(text(),"Active Leads")]',
     },
 
     search: {
         strategy: 'xpath',
-        value: '//input[@placeholder="Search.."]',
+        value: '//input[@type="text"]',
     },    
 
     Lead: {
@@ -45,7 +55,7 @@ export const perfectgymLocators = {
 
     leadstatus: {
         strategy: 'xpath',
-        value: '//h3/span[contains(text(),"Tour")]'
+        value: '//td/div/span'
     },
 
     outcomeStatus: {

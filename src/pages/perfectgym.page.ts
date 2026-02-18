@@ -3,6 +3,7 @@ import { BasePage } from './base.page';
 import { perfectgymLocators } from '../locators/perfectgym.locator';
 import { resolveLocator } from '../commons/locator.resolver';
 import { ENV } from '../../configs/env/env.helper';
+import { fixture } from '../commons/fixture.helper';
 
 export class perfectgym extends BasePage {
 
@@ -26,18 +27,24 @@ export class perfectgym extends BasePage {
         await this.page.waitForTimeout(seconds * 1000);
     }
 
-    async switchtoSales(): Promise<void> {        
-        await resolveLocator(this.page, perfectgymLocators.switchtoSales).click();        
-        console.log("click switch to sales!!");
+    async switchtoCRM(): Promise<void> {        
+        await resolveLocator(this.page, perfectgymLocators.switchtoCRM).click();        
+        console.log("click switch to CRM!!");
     }
 
-    async leadsNavItem(): Promise<void> {        
-        await resolveLocator(this.page, perfectgymLocators.leadsNavItem).click();        
-        console.log("click leads nav item!!");
+    async leadsTab(): Promise<void> {
+        await resolveLocator(this.page, perfectgymLocators.leadHeading).click();        
+        await resolveLocator(this.page, perfectgymLocators.leadsTab).click();        
+        console.log("click leads tab!!");
+    }
+
+    async activeLeadsTab(): Promise<void> {        
+        await resolveLocator(this.page, perfectgymLocators.activeLeads).click();        
+        console.log("click active leads tab!!");
     }
 
     async searchForLead(): Promise<void> {        
-        await resolveLocator(this.page, perfectgymLocators.search).fill("Keepmerakshan");        
+        await resolveLocator(this.page, perfectgymLocators.search).nth(3).fill(fixture.booking?.email);        
         console.log("Search for LeadName!!");
     }
 
@@ -49,7 +56,7 @@ export class perfectgym extends BasePage {
     }
 
     async getStatus(): Promise<string> {
-        const statustxt = (await resolveLocator(this.page, perfectgymLocators.leadstatus).innerText()).trim();        
+        const statustxt = (await resolveLocator(this.page, perfectgymLocators.leadstatus).nth(0).innerText()).trim();        
         console.log("Lead status text:", statustxt);        
         return statustxt;
     }

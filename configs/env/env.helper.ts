@@ -29,8 +29,7 @@ paths.forEach(p => {
 export const ENV = {
   env: ENV_NAME,
   client: CLIENT,
-  clientName: CLIENT_NAME!,
-  location: LOCATION!,
+  clientName: CLIENT_NAME!,  
   crm: CRM,
   headless: process.env.HEADLESS !== 'true',
   baseUrl: process.env.BASE_URL!,
@@ -44,8 +43,12 @@ export const ENV = {
     url: process.env.CRM_URL!,
     username: process.env.CRM_USERNAME,
     password: process.env.CRM_PASSWORD,
+    location: LOCATION!,
     apiKey: process.env.CRM_API_KEY,
     apibaseurl: process.env.API_BASE_URL!,
-    leadFname : process.env.LEAD_NAME
+    leadFname : process.env.LEAD_NAME,
+    xclientid: process.env.XCLIENTID,
+    xclientsecret: process.env.XCLIENTSECRET,
+    cookie: process.env.COOKIE
   }
 };

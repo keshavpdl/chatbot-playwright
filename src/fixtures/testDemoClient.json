@@ -1,10 +1,10 @@
 {
   "booking":{
-    "bookingday": "Today",
+    "bookingday": "Thursday",
     "bookingtime": "5:25 PM",
-    "Firstname": "Keepmerakshan",
+    "Firstname": "Keepmerakshan1",
     "Lastname": "Testdangol",
-    "email": "rakshan@keepme.ai",
+    "email": "rakshan+1@keepme.ai",
     "phone": "+9779860664388",
     "venue_id": "48341"
   },
@@ -30,5 +30,8 @@
   "keepme_crm":{
     "leadStatus": "Tour",
     "outcomeStatus": "Scheduled"
+  },
+  "perfectGym_crm": {
+    "leadStatus": "New - No contact Made"
   }
 }

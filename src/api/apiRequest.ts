@@ -43,6 +43,7 @@ export class ApiRequest {
     console.log('CRM URL:', ENV.crmConfig.url);
     console.log('Lead fname:', ENV.crmConfig.leadFname);
     console.log('API POST PATH:', normalized);
+    console.log('final URL:', ENV.crmConfig.apibaseurl + normalized);  
 
   return this.context.post(normalized, { data: body, headers });    
   }

@@ -33,8 +33,8 @@ export class DashboardLoginPage extends BasePage {
 
     async selectLocation(): Promise<void> {
         await resolveLocator(this.page, loginLocators.locationbox).click();
-        console.log("Choose location:", ENV.location);
-        await resolveLocator(this.page, loginLocators.locationInput).fill(ENV.location);
+        console.log("Choose location:", ENV.crmConfig.location);
+        await resolveLocator(this.page, loginLocators.locationInput).fill(ENV.crmConfig.location);
         await this.page.waitForTimeout(5000);
         await resolveLocator(this.page, loginLocators.selectlocation).click();
     }

@@ -8,7 +8,8 @@ export const ALLOWED_TAGS = [
   '@KeepmeCRM',
   '@KeepmeAPI',
   '@PerfectgymCRM',
-  '@PerfectgymAPI'
+  '@PerfectgymAPI',
+  '@controlcentre'
 ] as const;
 
 export type AllowedTag = typeof ALLOWED_TAGS[number];

@@ -23,6 +23,10 @@ When('user logs in to CRM with valid credentials', async () => {
     await crmLoginPage.login();
 });
 
+Then('user waits for {int} seconds keepme', async (seconds: number) => {
+    await crmLoginPage.waitFor(seconds);
+});
+
 Then('user clicks on switchToSales', async () => {
     logger.info('Switched to Sales');
     await crmLoginPage.switchtoSales();

@@ -23,35 +23,39 @@ When('user logs in to perfectgym CRM with valid credentials', async () => {
     await perfectgymPage.login();
 });
 
-Then('user clicks on switchToSales', async () => {
-    logger.info('Switched to Sales');
-    await perfectgymPage.switchtoSales();
+Then('user waits for {int} seconds PG', async (seconds: number) => {
+    await perfectgymPage.waitFor(seconds);
 });
 
-Then('user clicks on Leads', async () => {
-    logger.info('Click on leads left side bar Item');
-    await perfectgymPage.leadsNavItem();
+Then('user switch to CRM in perfectgym', async () => {
+    logger.info('switch to CRM');
+    await perfectgymPage.switchtoCRM();
 });
 
-Then('user search for lead name', async () => {
-    logger.info('Search for lead name');
+Then('user click on Leads tab in perfectgym', async () => {
+    logger.info('clicks on Lead tab');
+    await perfectgymPage.leadsTab();
+});
+
+Then('user clicks on active Lead tab in perfectgym', async () => {
+    logger.info('clicks on active Lead tab');
+    await perfectgymPage.activeLeadsTab();
+});
+
+Then('user search for new created Lead in perfectgym', async () => {
+    logger.info('click on new created lead');
     await perfectgymPage.searchForLead();
 });
 
-Then('user clicks on new created Lead', async () => {
-    logger.info('click on new created lead');
-    await perfectgymPage.selectLead();
-});
-
-Then('verify lead status', async () => {
+Then('verify lead status in perfectgym', async () => {
   const leadstatus = await perfectgymPage.getStatus();
   logger.info(`Lead status text: ${leadstatus}`);
-  const leadexpectedResults = fixture.keepme_crm.leadStatus;
+  const leadexpectedResults = fixture.perfectGym_crm.leadStatus;
   console.log('Expected Tour status', leadexpectedResults);
   expect(leadstatus).toContain(leadexpectedResults);
 });
 
-Then('verify outcome status', async () => {
+Then('verify outcome status in perfectgym', async () => {
   const outcomestatus = await perfectgymPage.outcomeStatus();
   logger.info(`Lead outcome status text: ${outcomestatus}`);
   const outcomeexpectedResults = fixture.keepme_crm.outcomeStatus;
