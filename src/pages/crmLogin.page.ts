@@ -3,6 +3,7 @@ import { BasePage } from './base.page';
 import { crmLoginLocators } from '../locators/crmLogin.locator';
 import { resolveLocator } from '../utils/locator.resolver';
 import { ENV } from '../../configs/env/env.helper';
+import { fixture } from '../commons/fixture.helper';
 
 
 export class CrmLoginPage extends BasePage {
@@ -37,15 +38,16 @@ export class CrmLoginPage extends BasePage {
         console.log("click leads nav item!!");
     }
 
-    async searchForLead(): Promise<void> {        
-        await resolveLocator(this.page, crmLoginLocators.search).fill("Keepmerakshan");        
+    async searchForLead(): Promise<void> {     
+        const Firstname = fixture.booking?.Firstname;   
+        await resolveLocator(this.page, crmLoginLocators.search).fill(Firstname);        
         console.log("Search for LeadName!!");
     }
 
     async selectLead(): Promise<void> {
         const leadxpath = resolveLocator(this.page, crmLoginLocators.Lead);
         console.log("lead xpath:", leadxpath);        
-        await resolveLocator(this.page, crmLoginLocators.Lead).first().click();        
+        await resolveLocator(this.page, crmLoginLocators.Lead).click();        
         console.log("click on Lead!!");
     }
 

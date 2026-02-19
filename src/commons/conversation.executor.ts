@@ -8,10 +8,12 @@ export async function executeConversationFlow(
     fixture: any
 ): Promise<void> {
 
+    console.log("i'm inside executeConversationFlow!!", fixture.greeting);
+
     // Validate greeting first
     if (fixture.greeting) {
         if (fixture.greeting.expectedMessage) {
-            // Use custom greeting message if provided
+            // Use custom greeting message if provided            
             await chatbot.validateGreetingContains(fixture.greeting.expectedMessage);
         } else if (fixture.greeting.expectedKeywords && fixture.greeting.expectedKeywords.length > 0) {
             // Fallback to first keyword if custom message not provided

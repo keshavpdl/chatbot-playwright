@@ -1,6 +1,7 @@
 import { generate } from 'multiple-cucumber-html-reporter';
 import path from 'path';
 import fs from 'fs';
+import open from "open";
 
 const client = process.env.CLIENT || 'report';
 const jsonReportPath = path.join(process.cwd(), 'reports', `${client}.json`);
@@ -33,4 +34,11 @@ generate({
     },
 });
 
-console.log(`HTML report generated at: ${htmlReportDir}`);
+async function openReport() {
+    console.log(`HTML report generated at: ${htmlReportDir}`);
+    const reportUrl = `${htmlReportDir}\\index.html`;
+    console.log("Final report url:", reportUrl);
+    await open(reportUrl);
+}
+
+openReport();

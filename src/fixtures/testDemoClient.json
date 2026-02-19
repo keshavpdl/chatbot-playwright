@@ -1,15 +1,181 @@
 {
-  "booking":{
+
+  "meta": {
+        "client": "testDemoClient",
+        "industry": "keepmetest1"
+    },
+    "greeting": {
+        "expectedMessage": "What can I do for you today?",
+        "expectedKeywords": [
+            "Hello",
+            "welcome",
+            "assist",
+            "help"
+        ]
+    },
+    "conversation": {
+        "fullName": "Keepmerakshan3 Testdangol",
+        "emailOrMobile": "rakshan+3@keepme.ai",
+        "phone": "+9779860664388",
+        "flow": [
+            {
+                "message": "Hi",
+                "expectedKeywords": [
+                    "hello",
+                    "assist",
+                    "help"
+                ]
+            },
+            {
+                "message": "I want to lose weight",
+                "expectedKeywords": [
+                    "weight",
+                    "fitness",
+                    "program",
+                    "trainer",
+                    "consultation"
+                ]
+            },
+            {
+                "message": "Do you have personal training?",
+                "expectedKeywords": [
+                    "personal",
+                    "trainer",
+                    "session",
+                    "plan",
+                    "custom"
+                ]
+            },
+            {
+                "message": "I would like to book a consultation",
+                "expectedKeywords": [
+                    "schedule",
+                    "booking",
+                    "consultation",
+                    "tour",
+                    "appointment"
+                ]
+            },
+            {
+                "message": "Book a tour",
+                "expectedKeywords": [
+                    "tour",
+                    "schedule",
+                    "book",
+                    "time",
+                    "when"
+                ]
+            },
+            {
+                "message": "Tomorrow",
+                "expectedKeywords": [
+                    "tour",
+                    "booking",
+                    "date",
+                    "when",
+                    "time"
+                ]
+            },
+            {
+                "message": "4:00 PM",
+                "expectedKeywords": [
+                    "available",
+                    "slot",
+                    "time",
+                    "afternoon",
+                    "evening",
+                    "PM"
+                ]
+            },
+            {
+                "message": "DYNAMIC_TIME_SLOT",
+                "expectedKeywords": [
+                    "available",
+                    "slot",
+                    "time",
+                    "name",
+                    "first",
+                    "last"
+                ]
+            },
+            {
+                "message": "Keepmerakshan3",
+                "expectedKeywords": [
+                    "name",
+                    "last",
+                    "email",
+                    "contact",
+                    "information",
+                    "provide"
+                ]
+            },
+            {
+                "message": "Testdangol",
+                "expectedKeywords": [
+                    "name",
+                    "email",
+                    "contact",
+                    "information",
+                    "provide"
+                ]
+            },
+            {
+                "message": "rakshan+3@keepme.ai",
+                "expectedKeywords": [
+                    "email",
+                    "phone",
+                    "contact",
+                    "number",
+                    "provide"
+                ]
+            },
+            {
+                "message": "+9779860664388",
+                "expectedKeywords": [
+                    "confirm",
+                    "thank",
+                    "booking",
+                    "booked",
+                    "confirmed",
+                    "scheduled",
+                    "complete"
+                ]
+            }
+        ]
+    },
+    "booking": {
+        "confirmationKeywords": [
+            "booked",
+            "confirmed",
+            "scheduled",
+            "thank you",
+            "tour",
+            "today",
+            "confirmation",
+            "complete",
+            "way"
+        ]
+    },
+    "fallback": {
+        "enabled": true,
+        "messages": [
+            "Sorry, I didn't understand that.",
+            "Can you please rephrase?",
+            "I'm not sure I understood your request."
+        ]
+    },
+
+  "booking1":{
     "bookingday": "Tomorrow",
     "bookingtime": "5:25 PM",
-    "Firstname": "Keepmerakshan1",
+    "Firstname": "Keepmerakshan3",
     "Lastname": "Testdangol",
-    "email": "rakshan+1@keepme.ai",
+    "email": "rakshan+3@keepme.ai",
     "phone": "+9779860664388",
     "venue_id": "48341"
   },
 
-  "fallback": {
+  "fallback1": {
     "enabled": true,
     "messages": [
       "Sorry, I didn't understand that.",
