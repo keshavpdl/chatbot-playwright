@@ -1,18 +1,37 @@
 import fs from 'fs';
 import path from 'path';
+import dotenv from 'dotenv';
 
-const client = process.env.CLIENT;
+// Load environment file
+dotenv.config({
+  path: path.resolve(process.cwd(), 'configs/env/client.env'),
+});
 
-if (!client) {
-  throw new Error('CLIENT not set for fixture loading');
+const clientName = process.env.CLIENT;
+
+if (!clientName) {
+  throw new Error('CLIENT is not defined in client.env');
 }
 
-const fixturePath = path.resolve(`src/fixtures/${client}.json`);
-
-if (!fs.existsSync(fixturePath)) {
-  throw new Error(`Fixture not found for client: ${client}`);
-}
-
-export const fixture = JSON.parse(
-  fs.readFileSync(fixturePath, 'utf-8')
+// Build path dynamically
+const fixturePath = path.resolve(
+  process.cwd(),
+  `src/fixtures/${clientName}.json`
 );
+
+// Validate file existence
+if (!fs.existsSync(fixturePath)) {
+  throw new Error(
+    `Fixture file not found for client: ${clientName}
+Expected path: ${fixturePath}`
+  );
+}
+
+// Load JSON
+export const fixture = (() => {
+  const data = JSON.parse(
+    fs.readFileSync(fixturePath, 'utf-8')
+  );
+  console.log(`Loaded fixture for client: ${clientName}`);
+  return data;
+})();

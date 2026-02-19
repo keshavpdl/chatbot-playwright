@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { webchatbotLocators } from '../locators/webchatbot.locators';
-import { resolveLocator } from '../commons/locator.resolver';
+import { resolveLocator } from '../utils/locator.resolver';
 
 export class WebChatbotPage extends BasePage {
 

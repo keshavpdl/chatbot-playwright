@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { perfectgymLocators } from '../locators/perfectgym.locator';
-import { resolveLocator } from '../commons/locator.resolver';
+import { resolveLocator } from '../utils/locator.resolver';
 import { ENV } from '../../configs/env/env.helper';
 import { fixture } from '../commons/fixture.helper';
 

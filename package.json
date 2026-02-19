@@ -11,7 +11,14 @@
     "test:debug": "cross-env HEADLESS=false KEEP_BROWSER_OPEN=true cucumber-js --tags @smoke",
     "test:ci": "cross-env HEADLESS=true cucumber-js --tags @regression",
     "test:multi-client": "cross-env ts-node scripts\run-multi-client.ts",
-    "test:e2e": "playwright test -c playwright.config.ts"
+    "test:e2e": "playwright test -c playwright.config.ts",
+    "pretest": "yarn clean && mkdirp reports",
+    "test": "cucumber-js",
+    "posttest": "ts-node scripts/generate-report.ts",
+    "test:smoke-yarn": "yarn pretest; cucumber-js --tags @smoke; yarn posttest",
+    "test:reg-yarn": "yarn pretest; cucumber-js --tags @regression; yarn posttest",
+    "test:all": "yarn pretest; cucumber-js --tags \"@smoke or @regression or @fallback or @critical or @sanity\"; yarn posttest",
+    "test:multi-client-yarn": "yarn clean && ts-node scripts/run-multi-client.ts"
   },
   "devDependencies": {
     "@cucumber/cucumber": "10.3.1",

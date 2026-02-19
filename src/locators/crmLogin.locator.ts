@@ -1,4 +1,3 @@
-import { ENV } from '../../configs/env/env.helper';
 import { LocatorDefinition } from '../types/locator.types';
 import { fixture } from '../commons/fixture.helper';
 

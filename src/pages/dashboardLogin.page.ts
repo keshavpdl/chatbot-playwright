@@ -1,9 +1,11 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { loginLocators } from '../locators/dashboardLogin.locator';
-import { resolveLocator } from '../commons/locator.resolver';
+import { resolveLocator } from '../utils/locator.resolver';
 import { ENV } from '../../configs/env/env.helper';
+import { logger } from '../utils/logger';
 
+import { fixture } from '../utils/fixture.helper';
 
 export class DashboardLoginPage extends BasePage {
 
@@ -12,6 +14,7 @@ export class DashboardLoginPage extends BasePage {
     }
 
     async login(): Promise<void> {
+
         await resolveLocator(this.page, loginLocators.emailInput).fill(ENV.email);
         await resolveLocator(this.page, loginLocators.passwordInput).fill(ENV.password);
         await resolveLocator(this.page, loginLocators.loginButton).click();
@@ -22,8 +25,9 @@ export class DashboardLoginPage extends BasePage {
     }
 
     async searchClient(): Promise<void> {
-        console.log("dashboardLogin Client name", ENV.clientName);
-        await resolveLocator(this.page, loginLocators.searchClientInput).fill(ENV.clientName);
+        const clientName = ENV.clientName;
+        logger.info(`Searching for client: ${clientName}`);
+        await resolveLocator(this.page, loginLocators.searchClientInput).fill(clientName);
     }
 
     async selectClientFromTable(): Promise<void> {

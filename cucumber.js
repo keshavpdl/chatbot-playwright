@@ -12,7 +12,7 @@ module.exports = {
     ],
     format: [
       "progress",
-      "json:reports/report.json"
+      `json:reports/${process.env.CLIENT || "report"}.json`
     ],
     paths: ["src/features/**/*.feature"],
     parallel: 1,

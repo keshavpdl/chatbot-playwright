@@ -6,10 +6,15 @@
     "esModuleInterop": true,
     "moduleResolution": "node",
     "outDir": "dist",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "typeRoots": [
+      "./node_modules/@types",
+      "./src/types"
+    ]
   },
   "include": [
     "src/**/*.ts",
-    "src/types/**/*.d.ts"
+    "src/types/**/*.d.ts",
+    "scripts/**/*.ts"
   ]
 }

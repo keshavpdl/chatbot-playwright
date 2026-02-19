@@ -2,7 +2,7 @@
 import { expect } from '@playwright/test';
 import { Given, When, Then } from '@cucumber/cucumber';
 import { page } from '../hooks/hooks';
-import { logger } from '../commons/logger';
+import { logger } from '../utils/logger';
 import { ENV } from '../../configs/env/env.helper';
 import { CrmLoginPage } from '../pages/crmLogin.page';
 import { fixture } from '../commons/fixture.helper';

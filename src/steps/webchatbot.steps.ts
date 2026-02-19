@@ -3,8 +3,8 @@ import { expect } from '@playwright/test'
 import { Given, When, Then } from '@cucumber/cucumber';
 import { page } from '../hooks/hooks';
 import { WebChatbotPage } from '../pages/webchatbot.page';
-import { expectNonEmptyResponse } from '../commons/assertions';
-import { logger } from '../commons/logger';
+import { expectNonEmptyResponse } from '../utils/assertions';
+import { logger } from '../utils/logger';
 import { fixture } from '../commons/fixture.helper';
 import { validateFallbackResponse } from '../commons/fallback.assertion';
 

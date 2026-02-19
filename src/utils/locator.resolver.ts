@@ -1,8 +1,8 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, FrameLocator } from '@playwright/test';
 import { LocatorDefinition } from '../types/locator.types';
 
 export function resolveLocator(
-  page: Page,
+  page: Page | FrameLocator,
   def: LocatorDefinition
 ): Locator {
   switch (def.strategy) {

@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { crmLoginLocators } from '../locators/crmLogin.locator';
-import { resolveLocator } from '../commons/locator.resolver';
+import { resolveLocator } from '../utils/locator.resolver';
 import { ENV } from '../../configs/env/env.helper';
 
 
@@ -45,7 +45,7 @@ export class CrmLoginPage extends BasePage {
     async selectLead(): Promise<void> {
         const leadxpath = resolveLocator(this.page, crmLoginLocators.Lead);
         console.log("lead xpath:", leadxpath);        
-        await resolveLocator(this.page, crmLoginLocators.Lead).click();        
+        await resolveLocator(this.page, crmLoginLocators.Lead).first().click();        
         console.log("click on Lead!!");
     }
 
