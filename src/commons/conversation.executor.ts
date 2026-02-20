@@ -8,8 +8,6 @@ export async function executeConversationFlow(
     fixture: any
 ): Promise<void> {
 
-    console.log("i'm inside executeConversationFlow!!", fixture.greeting);
-
     // Validate greeting first
     if (fixture.greeting) {
         if (fixture.greeting.expectedMessage) {
@@ -56,7 +54,7 @@ export async function executeConversationFlow(
         await chatbot.waitForBotIdle(500, 20000);
 
         // Step 7: Collect new bot responses
-        const afterBotMessages = await chatbot.getAllResponses();
+        const afterBotMessages = await chatbot.getAllLatestResponses();
         const newBotMessages = afterBotMessages.slice(beforeBotCount);
 
         if (newBotMessages.length === 0) {

@@ -14,8 +14,8 @@
         ]
     },
     "conversation": {
-        "fullName": "Keepmerakshan3 Testdangol",
-        "emailOrMobile": "rakshan+3@keepme.ai",
+        "fullName": "Keepmerakshan Testdangol",
+        "emailOrMobile": "rakshan@keepme.ai",
         "phone": "+9779860664388",
         "flow": [
             {
@@ -23,7 +23,8 @@
                 "expectedKeywords": [
                     "hello",
                     "assist",
-                    "help"
+                    "help",
+                    "Hello"
                 ]
             },
             {
@@ -67,7 +68,7 @@
                 ]
             },
             {
-                "message": "Tomorrow",
+                "message": "Today",
                 "expectedKeywords": [
                     "tour",
                     "booking",
@@ -77,7 +78,7 @@
                 ]
             },
             {
-                "message": "4:00 PM",
+                "message": "12:05 PM",
                 "expectedKeywords": [
                     "available",
                     "slot",
@@ -90,7 +91,6 @@
             {
                 "message": "DYNAMIC_TIME_SLOT",
                 "expectedKeywords": [
-                    "available",
                     "slot",
                     "time",
                     "name",
@@ -99,7 +99,7 @@
                 ]
             },
             {
-                "message": "Keepmerakshan3",
+                "message": "Keepmerakshan",
                 "expectedKeywords": [
                     "name",
                     "last",
@@ -120,7 +120,7 @@
                 ]
             },
             {
-                "message": "rakshan+3@keepme.ai",
+                "message": "rakshan@keepme.ai",
                 "expectedKeywords": [
                     "email",
                     "phone",
