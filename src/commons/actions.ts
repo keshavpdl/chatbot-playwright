@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 
-import { resolveLocator } from './locator.resolver';
+import { resolveLocator } from '../utils/locator.resolver';
 import { chatbotLocators } from '../locators/chatbot.locators';
 import { page } from '../hooks/hooks';
 

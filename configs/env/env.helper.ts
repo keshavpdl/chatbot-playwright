@@ -30,8 +30,8 @@ export const ENV = {
   crm: CRM,
   headless: process.env.HEADLESS !== 'true',
   baseUrl: process.env.BASE_URL!,
-  email: process.env.EMAIL!,
-  password: process.env.PASSWORD!,
+  email: process.env.DASHBOARD_USERNAME!,
+  password: process.env.DASHBOARD_PASSWORD!,
   timeout: Number(process.env.TIMEOUT ?? 30000),
   retryAttempts: Number(process.env.RETRY_ATTEMPTS ?? 2),
 
