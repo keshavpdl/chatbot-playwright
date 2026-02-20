@@ -163,7 +163,7 @@ export class ChatbotPage extends BasePage {
         const count = await this.botMessages.count();
         const responses: string[] = [];
 
-        for (let i = 1; i <= count; i++) {            
+        for (let i = 1; i <= count; i++) {           
             responses.push(
                 (await this.botMessages.nth(i).innerText()).trim()
             );

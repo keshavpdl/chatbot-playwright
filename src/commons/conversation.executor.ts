@@ -121,7 +121,7 @@ function validateAvailableSlots(botMessage: string): void {
     }
 
     // Check for time slot patterns (HH:MM AM/PM or time ranges)
-    const timePattern = /(\d{1,2}):(\d{2})\s*(?:AM|PM|am|pm)/g;
+    const timePattern = /\b(?:nearest\s+)?available\s+time\s+is\s*(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm))\b/i;
     const timeMatches = botMessage.match(timePattern);
     
     if (timeMatches && timeMatches.length > 0) {
@@ -173,7 +173,7 @@ async function extractAvailableTimeSlot(botMessage: string): Promise<string> {
     // Extract all time slots with flexible patterns:
     // Matches: HH:MM AM/PM, H:MM AM/PM, with optional leading zeros
     // Handles: "3:30 PM", "03:30 PM", "3:30PM" (with/without space)
-    const timePattern = /(\d{1,2}):(\d{2})\s*(?:AM|PM|am|pm)/g;
+    const timePattern = /\b(?:nearest\s+)?available\s+time\s+is\s*(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm))\b/i;
     const matches = [];
     let match;
     

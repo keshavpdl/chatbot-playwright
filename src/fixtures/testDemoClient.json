@@ -68,7 +68,7 @@
                 ]
             },
             {
-                "message": "Today",
+                "message": "Tomorrow",
                 "expectedKeywords": [
                     "tour",
                     "booking",
@@ -78,7 +78,7 @@
                 ]
             },
             {
-                "message": "12:05 PM",
+                "message": "05:00 PM",
                 "expectedKeywords": [
                     "available",
                     "slot",
@@ -143,7 +143,7 @@
             }
         ]
     },
-    "booking": {
+    "booking1": {
         "confirmationKeywords": [
             "booked",
             "confirmed",
@@ -165,12 +165,12 @@
         ]
     },
 
-  "booking1":{
+  "booking":{
     "bookingday": "Tomorrow",
     "bookingtime": "5:25 PM",
-    "Firstname": "Keepmerakshan3",
+    "Firstname": "Keepmerakshan4",
     "Lastname": "Testdangol",
-    "email": "rakshan+3@keepme.ai",
+    "email": "rakshan+4@keepme.ai",
     "phone": "+9779860664388",
     "venue_id": "48341"
   },

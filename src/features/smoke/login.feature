@@ -10,12 +10,18 @@ Scenario: Login to keepme application
   And user select location 
   And user waits for 5 seconds
 
-  And user opens the chatbot
+  Given user opens the webchatbot
+  And user waits for 5 seconds
+  When user sends message for booking "I would like to book a tour "
   And user waits for 10 seconds
-  And user completes conversation flow
-  And booking should be confirmed
+  When user sends message for lead name "here is my name "
+  And user waits for 10 seconds
+  When user sends message for email and phone number "This is my email and phone number"
+  And user waits for 12 seconds
+  Then bot should respond
+  Then verify bot response for booking confirmation  
 
-@smoke 
+@KeepmeCRM @smoke 
 Scenario: Login to keepme CRM application
   Given user navigates to the CRM application
   And user logs in to CRM with valid credentials 
@@ -47,7 +53,7 @@ Scenario: Login to perfectgym CRM application
   And user waits for 12 seconds PG
   And verify lead status in perfectgym
 
-@smoke
+@KeepmeAPI @smoke
 Scenario: Login to keepme API
   Given user logs in to Keepme CRM via API
   Then lead should exist in Keepme CRM via API

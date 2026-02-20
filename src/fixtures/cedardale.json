@@ -25,7 +25,7 @@
   },
   "conversation": {
     "fullName": "Keepme Test User",
-    "emailOrMobile": "kepme@test.ai",
+    "emailOrMobile": "kepme@test.ai",    
     "phone": "5551234567",
     "flow": [
       {
@@ -144,8 +144,8 @@
         ]
       }
     ]
-  },
-  "bookings": {
+  }, 
+  "booking1": {
     "confirmationKeywords": [
       "booked",
       "confirmed",

@@ -14,7 +14,7 @@ export class DashboardLoginPage extends BasePage {
     }
 
     async login(): Promise<void> {
-
+        
         await resolveLocator(this.page, loginLocators.emailInput).fill(ENV.email);
         await resolveLocator(this.page, loginLocators.passwordInput).fill(ENV.password);
         await resolveLocator(this.page, loginLocators.loginButton).click();
